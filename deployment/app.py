@@ -56,6 +56,8 @@ if pipeline is None:
     st.stop()
 
 # --- INPUT FORM (Organized in Columns) ---
+# Option values must use the same codes as data/heart_disease.csv:
+# cp 1-4, slope 1-3, thal 3/6/7
 with st.form("prediction_form"):
     st.markdown("#### 1. Patient Demographics & Vitals")
     c1, c2, c3, c4 = st.columns(4)
@@ -74,8 +76,8 @@ with st.form("prediction_form"):
     
     with c5:
         cp = st.selectbox(
-            "Chest Pain Type", options=[0, 1, 2, 3],
-            format_func=lambda x: ["Typical Angina", "Atypical Angina", "Non-anginal Pain", "Asymptomatic"][x]
+            "Chest Pain Type", options=[1, 2, 3, 4],
+            format_func=lambda x: ["Typical Angina", "Atypical Angina", "Non-anginal Pain", "Asymptomatic"][x - 1]
         )
     with c6:
         fbs = st.selectbox("Fasting Blood Sugar > 120 mg/dl", options=[0, 1], format_func=lambda x: "No" if x == 0 else "Yes")
@@ -94,11 +96,11 @@ with st.form("prediction_form"):
 
     c11, c12, c13 = st.columns(3)
     with c11:
-        slope = st.selectbox("ST Slope", options=[0, 1, 2], format_func=lambda x: ["Upsloping", "Flat", "Downsloping"][x])
+        slope = st.selectbox("ST Slope", options=[1, 2, 3], format_func=lambda x: ["Upsloping", "Flat", "Downsloping"][x - 1])
     with c12:
         ca = st.selectbox("Major Vessels (0-3)", options=[0, 1, 2, 3])
     with c13:
-        thal = st.selectbox("Thalassemia", options=[0, 1, 2], format_func=lambda x: ["Normal", "Fixed Defect", "Reversible Defect"][x])
+        thal = st.selectbox("Thalassemia", options=[3, 6, 7], format_func=lambda x: {3: "Normal", 6: "Fixed Defect", 7: "Reversible Defect"}[x])
 
     # Submit Button
     submit_button = st.form_submit_button("🛡️ Analyze Risk Profile", type="primary")
