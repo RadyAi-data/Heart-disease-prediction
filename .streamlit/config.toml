@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#0E7490"
+backgroundColor = "#F6F9FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#12303D"
+borderColor = "#CBD8DF"
+showWidgetBorder = true
+baseRadius = "8px"
+font = "'Atkinson Hyperlegible':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap, sans-serif"
+
+[browser]
+gatherUsageStats = false
