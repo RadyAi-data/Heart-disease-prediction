@@ -1,7 +1,10 @@
 streamlit
 pandas
 numpy
-scikit-learn
+# Must match the version the files in models/ were saved with (1.7.1).
+# Python 3.14 has no 1.7.1 wheel, so it uses the compatible 1.7.2 patch release.
+scikit-learn==1.7.1; python_version < "3.14"
+scikit-learn==1.7.2; python_version >= "3.14"
 matplotlib
 seaborn
 plotly
